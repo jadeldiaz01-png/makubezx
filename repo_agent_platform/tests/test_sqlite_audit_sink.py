@@ -100,5 +100,6 @@ class SQLiteAuditSinkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "audit_database_must_be_regular_file"):
             SQLiteAuditSink(link)
 
+
 if __name__ == "__main__":
     unittest.main()
