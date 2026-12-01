@@ -97,14 +97,14 @@ class SQLiteAuditSinkTests(unittest.TestCase):
         target.write_bytes(b"")
         link = Path(self.temporary_directory.name) / "linked.sqlite3"
         link.symlink_to(target)
-        with self.assertRaisesRegex(ValueError, "regular file"):
+        with self.assertRaisesRegex(ValueError, "audit_database_must_be_regular_file"):
             SQLiteAuditSink(link)
 
     @unittest.skipUnless(os.name == "posix", "POSIX permission bits are required")
     def test_world_accessible_parent_directory_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             os.chmod(directory, 0o755)
-            with self.assertRaisesRegex(ValueError, "permissions too open"):
+            with self.assertRaisesRegex(ValueError, "audit_directory_permissions_too_open"):
                 SQLiteAuditSink(Path(directory) / "audit.sqlite3")
 
 
