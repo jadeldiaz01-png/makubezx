@@ -132,7 +132,7 @@ class SQLiteAuditSink:
                 ).fetchone()
                 if existing is not None:
                     connection.execute("ROLLBACK")
-                    return existing == (digest, payload)
+                    return bool(existing == (digest, payload))
 
                 connection.execute(
                     "INSERT INTO audit_events (event_id, event_hash, payload) VALUES (?, ?, ?)",
