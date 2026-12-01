@@ -103,7 +103,8 @@ class SQLiteAuditSinkTests(unittest.TestCase):
     @unittest.skipUnless(os.name == "posix", "POSIX permission bits are required")
     def test_world_accessible_parent_directory_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            os.chmod(directory, 0o755)
+            world_accessible_mode = stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH
+            os.chmod(directory, world_accessible_mode)
             with self.assertRaisesRegex(ValueError, "audit_directory_permissions_too_open"):
                 SQLiteAuditSink(Path(directory) / "audit.sqlite3")
 
